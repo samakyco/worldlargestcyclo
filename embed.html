@@ -196,6 +196,7 @@ html.emb #embCover[hidden],html.emb #embDone[hidden]{display:none}
 #embCover:focus-visible .eb{outline:3px solid var(--blue);outline-offset:3px}
 html.emb #embDone{display:inline-flex;position:absolute;z-index:45;left:50%;transform:translateX(-50%);top:calc(18px + env(safe-area-inset-top,0px));height:38px;align-items:center;padding:0 16px;border-radius:999px;font-weight:700}
 html.emb #embFull{display:grid}
+@media(max-width:560px){html.emb #embDone{top:calc(66px + env(safe-area-inset-top,0px))}}
 html.emb.cyc #embCover .eb{background:#d9e165;color:#1e2d1c}
 html.emb.cyc #embDone{background:#1e2d1c;color:#fff;border-color:#1e2d1c}
 html.emb.mini #embCover{background:none;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
@@ -1080,7 +1081,7 @@ addLabel('dim',()=>new T.Vector3(track.userData.x0+111,.05,3.6),()=>'Finish',()=
 
 // ---------- visibility / explode ----------
 function partVis(root){const p=root.userData.parts;p.roof.forEach(g=>g.visible=st.roof);p.roofStructure.forEach(g=>g.visible=st.roof);p.passengerSeat.forEach(g=>g.visible=st.seat);p.crew.forEach(g=>g.visible=st.crew)}
-function applyVis(){reg.visible=st.reg&&!st.asm;rdims.visible=reg.visible&&st.dim;cars.visible=st.cars==='park';stack.visible=hline.visible=st.cars==='stack';container.visible=st.box;track.visible=st.track;man.visible=st.man;site.visible=false;court.visible=st.site;dims.visible=st.dim;partVis(big);partVis(reg);
+function applyVis(){reg.visible=st.reg&&!st.asm;rdims.visible=reg.visible&&st.dim;cars.visible=st.cars==='park';stack.visible=st.cars==='stack';hline.visible=stack.visible&&st.dim;container.visible=st.box;track.visible=st.track;man.visible=st.man;site.visible=false;court.visible=st.site;dims.visible=st.dim;partVis(big);partVis(reg);
  if(st.asm){reg.visible=cars.visible=stack.visible=hline.visible=container.visible=track.visible=man.visible=dims.visible=court.visible=false;site.visible=true;if(asmList.sc)asmPose()}
  if(typeof asmSite!=='undefined')asmSite.visible=st.asm}
 
@@ -1106,7 +1107,7 @@ const boxes=[];let leadHtml='';
 function overlap(a,b,g){return a.x<b.x+b.w+g&&b.x<a.x+a.w+g&&a.y<b.y+b.h+g&&b.y<a.y+a.h+g}
 function placeLabels(r){ // keep anchored labels off each other; long moves get a thin leader line
  boxes.length=0;leadHtml='';const W=r.width,H=r.height;
- const on=labels.filter(l=>{const v=l.vis();l.el.hidden=!v;if(!v)return false;v3.copy(l.getPos()).project(camera);if(v3.z>1){l.el.hidden=true;return false}
+ const on=labels.filter(l=>{const v=st.dim&&l.vis();l.el.hidden=!v;if(!v)return false;v3.copy(l.getPos()).project(camera);if(v3.z>1){l.el.hidden=true;return false}
   const t=l.getText();if(l.txt!==t){l.txt=t;const p=t.split('|');if(p.length>1){l.el.innerHTML='<span class="k">'+p[0]+'</span>'+p[1]}else l.el.textContent=t}l.ax=(v3.x+1)/2*W;l.ay=(1-v3.y)/2*H;l.w=l.el.offsetWidth;l.h=l.el.offsetHeight;
   if(l.away){v3.copy(l.away()).project(camera);let dx=l.ax-(v3.x+1)/2*W,dy=l.ay-(1-v3.y)/2*H;const n=Math.hypot(dx,dy)||1;dx/=n;dy/=n;const sh=Math.abs(dx)*l.w/2+Math.abs(dy)*l.h/2+(l.el.classList.contains('dim')?22:10);l.ax+=dx*sh;l.ay+=dy*sh}
   return true});
