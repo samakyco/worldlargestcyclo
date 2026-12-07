@@ -373,6 +373,9 @@ html.big .shd{display:none}
 #coal .pc,#coal .ib,.shd a{-webkit-tap-highlight-color:transparent}
 #coal .draftnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 0;padding:0 20px;max-width:760px;font-size:13px;color:#555;text-align:left}
 #coal .draftnote svg{width:18px;height:18px;flex:none}
+#coal.narrow .sq{width:min(calc((100svh - 330px)*var(--ar)),100%,900px)!important;min-width:0}
+#coal{padding-top:clamp(20px,4vh,46px)!important}
+@media(max-width:600px){#coal.narrow .sq{width:100%!important}}
 #coal .list{max-width:760px;padding-left:20px;padding-right:20px}
 #coal[data-l="2"] .list .lab{min-height:60px;padding:10px 2px}
 #coal[data-l="2"] .list .lab b{font-size:13.5px}
@@ -390,6 +393,25 @@ html.gb:not(.v-a) .page{height:calc(100svh - 58px)}
 html.gb:is(.v-b) .page{height:100svh}
 @media(max-width:600px){.shd .br span{display:none}.shd nav a.nl{padding:6px 10px;font-size:13px}.shd .br img{height:26px}.shd nav a.go3d{padding:6px 10px 6px 12px;font-size:13px}#coal .list{padding-left:24px;padding-right:24px}}
 html.gb.land .page{height:100svh!important}
+.shd .br .lgr{display:none}
+html:is(.h-1,.h-2,.h-3) .shd .br .lgl{display:none}
+html:is(.h-1,.h-2,.h-3) .shd .br .lgr{display:block;height:40px}
+html:is(.h-1,.h-3) .shd{padding:0 max(20px,calc((100vw - 1000px)/2))}
+html.h-1 .shd .br span{display:none}
+html.h-1 .shd .br .lgr{height:44px}
+html.h-2 .shd{display:grid;grid-template-columns:1fr auto 1fr;padding:0 max(16px,calc((100vw - 760px)/2));height:64px}
+html.h-2 .shd nav{display:contents}
+html.h-2 .shd .br{grid-column:2;grid-row:1}
+html.h-2 .shd .br span{display:none}
+html.h-2 .shd .br .lgr{height:46px}
+html.h-2 .shd a.nl{grid-column:1;grid-row:1;justify-self:start}
+html.h-2 .shd a.go3d{grid-column:3;grid-row:1;justify-self:end}
+html.h-3 .shd{justify-content:center;gap:clamp(12px,3vw,40px)}
+html.h-3 .shd nav{gap:clamp(6px,2vw,24px)}
+.hsw{position:fixed;right:10px;bottom:10px;z-index:50;display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.95);border:1px solid #cfc6a4;border-radius:999px;padding:4px 6px 4px 12px;font:600 12px Inter,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hsw a{color:#111;text-decoration:none;border-radius:999px;padding:5px 10px}
+.hsw a[aria-current]{background:#111;color:#fff}
+html.big .hsw{display:none}
 html.gb.land .shd{position:static}
 
 @media(prefers-reduced-motion:reduce){.tonext svg{animation:none}}
@@ -426,7 +448,7 @@ html.gb.land .shd{position:static}
  [MQ,ML].forEach(m=>m.addEventListener('change',()=>location.reload()));
  if(gb){R.classList.add('gb');if(land)R.classList.add('land');mac.insertBefore(f,mac.firstChild)}
  const QP=new URLSearchParams(location.search),one=(k,d)=>((QP.get(k)||d).replace(/[^1-5]/g,'').slice(0,1)||d),VK=one('views','5');if(gb&&VK==='5')R.classList.add('v5');const DK=((QP.get('dims')||'0').replace(/[^0-5]/g,'').slice(0,1)||'0');if(gb&&/[35]/.test(DK))R.classList.add('dt');
- f.src='embed.html?embed=1&mini=1'+(gb?'&gb=1&keys='+one('keys','4')+'&views='+VK+'&dims='+DK+'&tags='+((QP.get('tags')||'1').replace(/[^0-5]/g,'').slice(0,1)||'1'):'&bezel=1&tags=1')+'&preset='+((QP.get('preset')||'e').replace(/[^0-5a-e]/g,'').slice(0,1)||'e')+'&units='+one('units','2')+'&cover='+((QP.get('cover')||'1').replace(/[^0-6]/g,'').slice(0,1)||'1')+(QP.has('demo')?'&demo=1':'');
+ f.dataset.src='embed.html?embed=1&mini=1'+(gb?'&gb=1&keys='+one('keys','4')+'&views='+VK+'&dims='+DK+'&tags='+((QP.get('tags')||'1').replace(/[^0-5]/g,'').slice(0,1)||'1'):'&bezel=1&tags=1')+'&preset='+((QP.get('preset')||'e').replace(/[^0-5a-e]/g,'').slice(0,1)||'e')+'&units='+one('units','2')+'&cover='+((QP.get('cover')||'1').replace(/[^0-6]/g,'').slice(0,1)||'1')+(QP.has('demo')?'&demo=1':'');
  const send=()=>{if(!gb)return;const o=f.getBoundingClientRect(),a=scr.getBoundingClientRect(),d=deck.getBoundingClientRect(),r=parseFloat(getComputedStyle(scr).borderTopLeftRadius)||12;
   f.contentWindow&&f.contentWindow.postMessage({cyclo:'gb',s:[a.left-o.left,a.top-o.top,a.width,a.height],d:[d.left-o.left,d.top-o.top,d.width,d.height],r,b:(()=>{const c=document.querySelector('.crt').getBoundingClientRect();return [a.left-o.left,a.bottom-o.top,a.width,c.bottom-a.bottom]})(),t:(()=>{const c=document.querySelector('.crt').getBoundingClientRect();return [a.left-o.left,c.top-o.top,a.width,a.top-c.top]})()},'*')};
  if(gb){f.addEventListener('load',send);addEventListener('resize',()=>setTimeout(send,80));setTimeout(send,600)}
@@ -436,7 +458,7 @@ html.gb.land .shd{position:static}
  addEventListener('keydown',e=>{if(e.key==='Escape')setBig(false)});
 }
 </script>
-<header class="shd"><a class="br" href="#" aria-label="World's Largest Cyclo, home"><img src="logo.png" alt=""><span>World's Largest Cyclo</span></a><nav aria-label="Main"><a class="nl" href="#partners" data-t="pt">Partners</a><a class="go3d" href="#cyclo3d" data-t="3d">Explore in 3D<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header><section id="coal" aria-labelledby="coalT">
+<header class="shd"><a class="br" href="#" aria-label="World's Largest Cyclo, home"><img class="lgl" src="logo.png" alt=""><img class="lgr" src="logo-round.png" alt=""><span>World's Largest Cyclo</span></a><nav aria-label="Main"><a class="nl" href="#partners" data-t="pt">Partners</a><a class="go3d" href="#cyclo3d" data-t="3d">Explore in 3D<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header><section id="coal" aria-labelledby="coalT">
 <header class="hd"><h2 id="coalT">The World's Largest Cyclo is made possible by the Coalition of Cambodian American Fund</h2></header>
 <main class="wrap" id="wrap">
  <div class="col" id="colL" aria-hidden="true"></div>
@@ -508,7 +530,7 @@ $('reset').onclick=()=>{clearTimeout(timer);busy=false;done.clear();cap();ORGS.f
 $('all').onclick=()=>{const left=[...ORGS].filter(o=>!done.has(o.k)).sort((a,b)=>a.n-b.n),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(fast){left.forEach(o=>done.add(o.k));show();return}
  busy=true;let i=0;const step=()=>{if(i>=left.length){busy=false;show();return}const o=left[i++];busy=i<left.length;put(o.k);timer=setTimeout(step,260)};step()};
-function lines(){const svg=$('lines');root.classList.toggle('narrow',innerWidth<1100);
+function lines(){const svg=$('lines');root.classList.toggle('narrow',true);
  if(O==='4'||root.classList.contains('narrow')){svg.innerHTML='';return}
  let h='';['colL','colR'].forEach(id=>{const c=$(id),ls=[...c.querySelectorAll('.lab')];c.style.minHeight=(ls.reduce((s,l)=>s+l.offsetHeight,0)+10*(ls.length-1))+'px'});
  const wr=svg.getBoundingClientRect(),m=pz.getScreenCTM();if(!m)return;
@@ -524,14 +546,14 @@ new ResizeObserver(()=>lines()).observe(document.body);addEventListener('resize'
 show();cap();
 }
 </script>
-<script>{const R=document.documentElement,V='d';R.classList.add('v-'+V);
+<script>{const R=document.documentElement,V='d';R.classList.add('v-'+V);const H='1';R.classList.add('h-'+H);document.querySelectorAll('.hsw a').forEach(a=>{a.href='?h='+a.dataset.h;if(a.dataset.h===H)a.setAttribute('aria-current','true')});
  document.querySelectorAll('.vsw a').forEach(a=>{a.href='?v='+a.dataset.v;if(a.dataset.v===V)a.setAttribute('aria-current','true')});
- const pg=document.querySelector('.page'),co=document.getElementById('coal');pg.id='cyclo3d';
+ const pg=document.querySelector('.page'),co=document.getElementById('coal');pg.id='cyclo3d';const fr=pg.querySelector('.screen iframe')||document.querySelector('.mac>iframe');const load3d=()=>{if(fr&&!fr.getAttribute('src')&&fr.dataset.src)fr.src=fr.dataset.src};if(V!=='d')load3d();
  if(V!=='a')pg.parentNode.insertBefore(co,pg);
  const shd=document.querySelector('.shd');document.body.insertBefore(shd,document.body.firstChild);
- const tab=()=>{const t=location.hash==='#cyclo3d'?'3d':'co',toP=location.hash==='#partners';if(V==='d'){R.classList.toggle('tab-3d',t==='3d');scrollTo(0,0);dispatchEvent(new Event('resize'));if(t==='3d'&&R.classList.contains('land'))requestAnimationFrame(()=>scrollTo(0,pg.offsetTop))}
+ const tab=()=>{const t=location.hash==='#cyclo3d'?'3d':'co',toP=location.hash==='#partners';if(t==='3d')load3d();if(V==='d'){R.classList.toggle('tab-3d',t==='3d');scrollTo(0,0);dispatchEvent(new Event('resize'));if(t==='3d'&&R.classList.contains('land'))requestAnimationFrame(()=>scrollTo(0,pg.offsetTop))}
   if(toP)requestAnimationFrame(()=>{const L=document.getElementById('list'),tgt=L&&L.offsetParent?L:document.querySelector('#coal .wrap');scrollTo({top:tgt.getBoundingClientRect().top+scrollY-74})});
   shd.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',V==='d'&&a.dataset.t===t))};
- addEventListener('hashchange',tab);shd.querySelector('a.nl').addEventListener('click',e=>{if(location.hash==='#partners'){e.preventDefault();tab()}});tab()}</script>
+ addEventListener('hashchange',tab);const g3=shd.querySelector('a.go3d');['pointerenter','focus','touchstart'].forEach(ev=>g3.addEventListener(ev,load3d,{passive:true,once:true}));shd.querySelector('a.nl').addEventListener('click',e=>{if(location.hash==='#partners'){e.preventDefault();tab()}});tab()}</script>
 </body>
 </html>
