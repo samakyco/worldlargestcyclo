@@ -347,7 +347,7 @@ html.gb .mac{border-radius:2.4em}
 .vsw a{color:#111;text-decoration:none;border-radius:999px;padding:5px 10px}
 .vsw a[aria-current]{background:#111;color:#fff}
 html.big .vsw{display:none}
-.shd{display:none;position:sticky;top:0;z-index:20;height:58px;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,34px);background:rgba(248,244,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid #e2d9bc}
+.shd{display:none;position:sticky;top:0;z-index:20;height:58px;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,34px);background:#f8f4e6;border-bottom:1px solid #e2d9bc}
 html:is(.v-c,.v-d) .shd{display:flex}
 html.big .shd{display:none}
 .shd .br{display:flex;align-items:center;gap:10px;color:#111;text-decoration:none;font:600 clamp(16px,1.6vw,20px) Fraunces,Georgia,serif}
@@ -370,6 +370,12 @@ html.big .shd{display:none}
 .shd nav a.go3d[aria-current]:hover{background:#111}
 #coal .list .lab,#coal .list .lab *{transition:none!important;-webkit-tap-highlight-color:transparent}
 #coal .list .lab:focus:not(:focus-visible){outline:none}
+#coal .list{-webkit-transform:translateZ(0);transform:translateZ(0)}
+#coal .list .lab{-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#coal .list .lab:hover{color:#767676}#coal .list .lab.on:hover{color:#111}
+@media(hover:hover){#coal .list .lab:hover{color:#111}}
+#coal[data-l="2"] .list .lab .lg{filter:grayscale(1)!important;opacity:.4!important;will-change:opacity;-webkit-transform:translateZ(0);transform:translateZ(0)}
+#coal[data-l="2"] .list .lab.on .lg{filter:grayscale(0)!important;opacity:1!important}
 #coal .pc,#coal .ib,.shd a{-webkit-tap-highlight-color:transparent}
 #coal .draftnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 0;padding:0 20px;max-width:760px;font-size:13px;color:#555;text-align:left}
 #coal .draftnote svg{width:18px;height:18px;flex:none}
