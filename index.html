@@ -223,9 +223,8 @@ html.gb .bzrow{display:none}
 #coal .col{position:relative;align-self:stretch}
 #coal .sq{width:min(calc((100svh - 190px)*var(--ar)),calc(100vw - 600px),1100px);min-width:300px;aspect-ratio:var(--ar);position:relative}
 #coal svg.pz{width:100%;height:100%;display:block;overflow:visible}
-#coal .pc{cursor:pointer;transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
-#coal .pc .sh{fill:rgba(0,0,0,.16);transition:opacity .4s}
-#coal .pc .gr{transition:opacity .4s}
+#coal .pc{cursor:pointer}
+#coal .pc .sh{fill:rgba(0,0,0,.16)}
 #coal .pc.on .sh,#coal .pc.on .gr{opacity:0}
 @media(hover:hover){#coal .pc:not(.on):hover .gr{opacity:0}}
 #coal .pc:not(.on):focus-visible .gr{opacity:0}
