@@ -557,9 +557,15 @@ show();cap();
  const pg=document.querySelector('.page'),co=document.getElementById('coal');pg.id='cyclo3d';const fr=pg.querySelector('.screen iframe')||document.querySelector('.mac>iframe');const load3d=()=>{if(fr&&!fr.getAttribute('src')&&fr.dataset.src)fr.src=fr.dataset.src};if(V!=='d')load3d();
  if(V!=='a')pg.parentNode.insertBefore(co,pg);
  const shd=document.querySelector('.shd');document.body.insertBefore(shd,document.body.firstChild);
- const tab=()=>{const t=location.hash==='#cyclo3d'?'3d':'co',toP=location.hash==='#partners';if(t==='3d')load3d();if(V==='d'){R.classList.toggle('tab-3d',t==='3d');scrollTo(0,0);dispatchEvent(new Event('resize'));if(t==='3d'&&R.classList.contains('land'))requestAnimationFrame(()=>scrollTo(0,pg.offsetTop))}
+ const RP=/(^|\.)worldlargestcyclo\.com$|^localhost$|^127\.0\.0\.1$|^test\.local$/.test(location.hostname);
+ const where=()=>{const p=location.pathname.replace(/\.html$/,'').replace(/\/+$/,''),h=location.hash;return /\/3d$/.test(p)||h==='#cyclo3d'?'3d':/\/partners$/.test(p)||h==='#partners'?'pt':'co'};
+ const URLS={co:'/',pt:'/partners','3d':'/3d'},HASH={co:'#',pt:'#partners','3d':'#cyclo3d'};
+ if(RP&&(location.hash==='#cyclo3d'||location.hash==='#partners'))history.replaceState(null,'',URLS[where()]);
+ const tab=()=>{const w=where(),t=w==='3d'?'3d':'co',toP=w==='pt';if(t==='3d')load3d();if(V==='d'){R.classList.toggle('tab-3d',t==='3d');scrollTo(0,0);dispatchEvent(new Event('resize'));if(t==='3d'&&R.classList.contains('land'))requestAnimationFrame(()=>scrollTo(0,pg.offsetTop))}
   if(toP)requestAnimationFrame(()=>{const L=document.getElementById('list'),tgt=L&&L.offsetParent?L:document.querySelector('#coal .wrap');scrollTo({top:tgt.getBoundingClientRect().top+scrollY-74})});
   shd.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',V==='d'&&a.dataset.t===t))};
- addEventListener('hashchange',tab);const g3=shd.querySelector('a.go3d');['pointerenter','focus','touchstart'].forEach(ev=>g3.addEventListener(ev,load3d,{passive:true,once:true}));shd.querySelector('a.nl').addEventListener('click',e=>{if(location.hash==='#partners'){e.preventDefault();tab()}});tab()}</script>
+ const go=(k,e)=>{if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0))return;if(e)e.preventDefault();if(RP){if(location.pathname!==URLS[k]||location.hash)history.pushState(null,'',URLS[k])}else{if(location.hash!==HASH[k]){history.pushState(null,'',HASH[k]==='#'?location.pathname+location.search:HASH[k])}}tab()};
+ [[shd.querySelector('a.br'),'co'],[shd.querySelector('a.nl'),'pt'],[shd.querySelector('a.go3d'),'3d']].forEach(([a,k])=>{if(!a)return;a.href=RP?URLS[k]:(HASH[k]==='#'?'#':HASH[k]);a.addEventListener('click',e=>go(k,e))});
+ addEventListener('popstate',tab);addEventListener('hashchange',tab);const g3=shd.querySelector('a.go3d');['pointerenter','focus','touchstart'].forEach(ev=>g3.addEventListener(ev,load3d,{passive:true,once:true}));tab()}</script>
 </body>
 </html>
