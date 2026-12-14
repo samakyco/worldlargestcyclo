@@ -835,16 +835,21 @@ function buildCyclo(m){
  const prof=new T.CatmullRomCurve3([[8.65,10.45],[8.85,11.3],[9.4,11.78],[12.5,11.95],[15.6,12.0],[16.55,11.85],[16.9,11.3],[16.95,10.75]].map(p=>new T.Vector3(p[0],p[1],0)),false,'catmullrom',.4);
  const HW=2.65,drop=z=>{const e=Math.max(0,Math.abs(z)-2.0);return .65-Math.sqrt(Math.max(0,.4225-e*e))};
  const RS=part('roofStructure',[0,4.5,0]);
- S.forEach(s=>{const pts=prof.getPoints(30).map(p=>[p.x,p.y-.62,2.6*s]);curve(RS,pts,.1,F);
-  tube(RS,[8.72,10.55,2.5*s],[12.4,6.15,2.4*s],.09,F);
-  tube(RS,[16.8,10.95,2.5*s],[13.65,6.6,2.4*s],.09,F);
+ const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+ // bow ends bend straight into the diagonal stays (one continuous tube, no loose stub)
+ S.forEach(s=>{const A=[8.72,10.55,2.6*s],B=[12.4,6.15,2.4*s],C=[16.8,10.95,2.6*s],D=[13.65,6.6,2.4*s];
+  const bow=prof.getPoints(60).map(p=>[p.x,p.y-.62,2.6*s]).filter(p=>p[1]>=(p[0]<12.7?10.66:10.98));
+  curve(RS,[lp(A,B,.16),lp(A,B,.07),...bow,lp(C,D,.04),lp(C,D,.16)],.1,F);
+  tube(RS,lp(A,B,.14),B,.09,F);
+  tube(RS,lp(C,D,.14),D,.09,F);
   tube(RS,[12.6,11.3,2.55*s],[12.95,8.6,2.5*s],.09,F);tube(RS,[12.95,8.6,2.5*s],[13.15,6.55,2.45*s],.07,m.white);
   tube(RS,[10.0,9.05,2.5*s],[12.98,9.15,2.5*s],.07,F);tube(RS,[11.2,9.1,2.44*s],[11.2,9.1,2.6*s],.11,F);curve(RS,[[11.22,9.04,2.62*s],[11.5,8.97,2.63*s],[11.9,8.89,2.63*s],[12.35,8.85,2.63*s]],.045,F);
   tube(RS,[15.9,9.75,2.5*s],[16.6,10.2,2.5*s],.06,F);});
- [0,.5,1].forEach(u=>{const p=prof.getPoint(u);const pts=[];for(let z=-2.6;z<=2.601;z+=.2)pts.push([p.x,p.y-drop(z*HW/2.6)+.02,z]);curve(RS,pts,u===.5?.07:.1,F)});
+ const uEnd=e=>{for(let i=0;i<=200;i++){const u=e?1-i/200:i/200;if(prof.getPoint(u).y-.62>=(e?10.98:10.66))return u}return e};
+ [uEnd(0),.5,uEnd(1)].forEach(u=>{const p=prof.getPoint(u);const pts=[];for(let z=-2.6;z<=2.601;z+=.2)pts.push([p.x,p.y-drop(z*HW/2.6)+.02,z]);curve(RS,pts,u===.5?.07:.1,F)});
  const RF=part('roof',[0,8,0]);
  {const nu=60,nv=34,pos=[],uv=[],idx=[];
-  for(let i=0;i<=nu;i++){const p=prof.getPoint(i/nu);for(let j=0;j<=nv;j++){const z=-HW+2*HW*j/nv;pos.push(p.x,p.y-drop(z),z);uv.push(i/nu,j/nv)}}
+  const u0=uEnd(0),u1=uEnd(1);for(let i=0;i<=nu;i++){const p=prof.getPoint(u0+(u1-u0)*i/nu);for(let j=0;j<=nv;j++){const z=-HW+2*HW*j/nv;pos.push(p.x,p.y-drop(z),z);uv.push(i/nu,j/nv)}}
   for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1)}
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
   RF.add(new T.Mesh(geo,m.roof));}
