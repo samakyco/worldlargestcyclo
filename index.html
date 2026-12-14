@@ -1012,7 +1012,7 @@ ORGS.forEach(o=>{const r=REG[o.k],id='kcp'+o.k,[ox,oy]=GP.off[o.k];o.ax=r.a[0];o
  const g=document.createElementNS(NS,'g');g.setAttribute('class','pc');g.dataset.k=o.k;g.setAttribute('tabindex','0');g.setAttribute('role','button');
  g.setAttribute('aria-label',`${o.piece}: ${o.name}, ${o.place}`);g.setAttribute('aria-pressed','false');
  g.style.transform=`translate(${ox}px,${oy}px)`;
- g.innerHTML=`<g class="art"><path class="sh" d="${r.d}" transform="translate(0 4)"/><g clip-path="url(#${id})"><image href="scene.jpg" x="-5" y="-25" width="1140" height="641" preserveAspectRatio="none"/><image class="gr" href="scene-g.jpg" x="-5" y="-25" width="1140" height="641" preserveAspectRatio="none"/></g><path class="edge" d="${r.d}"/></g>`+
+ g.innerHTML=`<g class="art"><path class="sh" d="${r.d}" transform="translate(0 4)"/><g clip-path="url(#${id})"><image href="scene-kh.jpg" x="-80" y="-60" width="1260" height="709" preserveAspectRatio="none"/><image class="gr" href="scene-kh-g.jpg" x="-80" y="-60" width="1260" height="709" preserveAspectRatio="none"/></g><path class="edge" d="${r.d}"/></g>`+
   (O==='2'?`<g class="badge" aria-hidden="true"><circle cx="${o.ax}" cy="${o.ay}" r="14"/><text x="${o.ax}" y="${o.ay}">${o.n}</text></g>`:'');
  layer.appendChild(g);pcs[o.k]=g;
  if(O==='4'){const t=document.createElementNS(NS,'g');t.setAttribute('class','tag');t.setAttribute('aria-hidden','true');
@@ -1151,7 +1151,7 @@ if(window.__PPSW){const n=document.createElement('nav');n.className='ppsw';n.set
  const URLS={co:'/',pt:'/partners','3d':'/3d',ab:'/about'},HASH={co:'#',pt:'#partners','3d':'#cyclo3d',ab:'#about'};
  if(RP&&(location.hash==='#cyclo3d'||location.hash==='#partners'||location.hash==='#about'))history.replaceState(null,'',URLS[where()]);
  const tab=()=>{const w=where();{const hp=(location.pathname==='/'||/index(\.html)?$/.test(location.pathname))&&!location.hash;document.title=w==='ab'?"About | World's Largest Cyclo":w==='pt'?"Partners | World's Largest Cyclo":(w==='3d'&&!hp)?"Explore in 3D | World's Largest Cyclo":"World's Largest Cyclo | Journey to the Largest Cyclo in the World"}const w0=w,t=w==='3d'?'3d':w==='ab'?'ab':'co',toP=w==='pt';R.classList.toggle('tab-ab',w==='ab');if(w==='ab'&&window.__aboutShown)requestAnimationFrame(window.__aboutShown);if(t==='3d')load3d();if(V==='d'){R.classList.toggle('tab-3d',t==='3d');scrollTo(0,0);dispatchEvent(new Event('resize'));if(t==='3d'&&R.classList.contains('land'))requestAnimationFrame(()=>scrollTo(0,pg.offsetTop))}
-  if(toP)requestAnimationFrame(()=>{const L=document.getElementById('list'),tgt=L&&L.offsetParent?L:document.querySelector('#coal .wrap');scrollTo({top:tgt.getBoundingClientRect().top+scrollY-74})});
+  /* Partners opens at the top of the page (Hao, Dec 14): no jump to the list */
   shd.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',V==='d'&&a.dataset.t===t))};
  const go=(k,e)=>{if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0))return;if(e)e.preventDefault();if(RP){if(location.pathname!==URLS[k]||location.hash)history.pushState(null,'',URLS[k])}else{if(location.hash!==HASH[k]){history.pushState(null,'',HASH[k]==='#'?location.pathname+location.search:HASH[k])}}tab()};
  [[shd.querySelector('a.br'),'co'],[shd.querySelector('a.nl[data-t=pt]'),'pt'],[shd.querySelector('a.nl[data-t=ab]'),'ab'],[shd.querySelector('a.go3d'),'3d']].forEach(([a,k])=>{if(!a)return;a.href=RP?URLS[k]:(HASH[k]==='#'?'#':HASH[k]);a.addEventListener('click',e=>go(k,e))});
