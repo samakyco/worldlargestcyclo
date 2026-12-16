@@ -494,6 +494,12 @@ html.gb .cpQ button{max-width:24px}
 html.emb:not(.gb) #cpk{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
 html.emb:not(.gb) .cpW{flex:0 0 auto;width:170px;height:170px;align-self:center}
 html.emb:not(.gb) .cpQ button{max-width:28px}
+/* panel button hint after "Click to explore" (computer site): green ring that ripples out */
+#phint{position:fixed;z-index:60;pointer-events:none;display:none}
+html.phon #phint{display:block}
+#phint .rg{position:absolute;inset:-5px;border-radius:12px;border:2px solid #2fbf4a;animation:phRing 1.5s ease-out infinite}
+@keyframes phRing{0%{box-shadow:0 0 0 0 rgba(47,191,74,.55)}100%{box-shadow:0 0 0 14px rgba(47,191,74,0)}}
+@media(prefers-reduced-motion:reduce){#phint .rg{animation:none;box-shadow:0 0 0 4px rgba(47,191,74,.3)}}
 </style>
 
 <div id="app"><script>(function(){var q=new URLSearchParams(location.search),e=q.has('embed');try{e=e||self!==top}catch(x){e=true}
@@ -1579,4 +1585,15 @@ if(document.documentElement.classList.contains('emb')){(()=>{
 document.querySelectorAll('#views [data-v="34"]').forEach(b=>b.classList.add('on'));
 $('load').remove();requestAnimationFrame(frame);
 }
+</script>
+<script>/* panel button hint: after "Click to explore", ring the panel button while the panel is closed, until it is clicked. Computer site only (mini, not gb). ?hint=0 turns it off. */
+(()=>{const QP=new URLSearchParams(location.search),R=document.documentElement;if(QP.get('hint')==='0'||!R.classList.contains('mini')||R.classList.contains('gb'))return;
+ const app=document.getElementById('app'),pb=document.getElementById('panelBtn');if(!app||!pb)return;
+ const el=document.createElement('div');el.id='phint';el.innerHTML='<div class="rg"></div>';document.body.appendChild(el);let done=false,tm=0;
+ const place=()=>{const r=pb.getBoundingClientRect();Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})};
+ const ok=()=>!done&&!R.classList.contains('cover')&&app.classList.contains('noPanel');
+ const upd=()=>{const want=ok();if(!want){clearTimeout(tm);tm=0;if(R.classList.contains('phon'))R.classList.remove('phon')}else if(!R.classList.contains('phon')&&!tm)tm=setTimeout(()=>{tm=0;if(ok()){place();R.classList.add('phon')}},700)};
+ pb.addEventListener('click',()=>{done=true;upd()});
+ new MutationObserver(upd).observe(R,{attributes:true,attributeFilter:['class']});new MutationObserver(upd).observe(app,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',()=>{if(R.classList.contains('phon'))place()});upd()})();
 </script>

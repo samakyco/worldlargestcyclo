@@ -58,6 +58,7 @@ Links (in `index.html`, `LINKS`):
 | `cover` | `0`–`6` | Cover style (computer) |
 | `pz` | `0.3`–`1.2` | Panel zoom (computer, mini) |
 | `pw` | `150`–`400` | Narrow panel width in px (mini) |
+| `hint` | `0` | Turns off the green ring that circles the panel button after "Click to explore" (on by default in mini, not gb; hides once the panel button is clicked) |
 | `theme` | `cyclology` | Cyclology colours (cyclology.org mock-up) |
 | `demo` | present | Screenshot helper (see above) |
 
